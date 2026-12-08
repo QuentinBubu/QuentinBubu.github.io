@@ -1,0 +1,50 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Portfolio de Quentin Buffard - Développeur Backend, passionné depuis de nombreuses années.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="keywords" content="Quentin Buffard, Portfolio, Développeur Backend, FullStack, Imagerie Médicale, Outdoor, Cookpad, Japonais" />
+    <meta name="author" content="Quentin Buffard" />
+    <meta name="robots" content="index, follow" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F7F6F2] text-slate-900 antialiased selection:bg-teal-700 selection:text-white">
+    <div class="fixed inset-0 -z-10 bg-[linear-gradient(to_right,#E5E2D9_1px,transparent_1px),linear-gradient(to_bottom,#E5E2D9_1px,transparent_1px)] bg-[size:24px_24px] opacity-80"></div>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+  .font-tech {
+    font-family: var(--font-mono);
+  }
+</style>
