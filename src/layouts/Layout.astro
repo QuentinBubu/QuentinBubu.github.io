@@ -18,7 +18,10 @@ const {
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <meta name="keywords" content="Quentin Buffard, Portfolio, Développeur Backend, FullStack, Imagerie Médicale, Outdoor, Cookpad, Japonais" />
+    <meta
+      name="keywords"
+      content="Quentin Buffard, Portfolio, Développeur Backend, FullStack, Imagerie Médicale, Outdoor, Cookpad, Japonais"
+    />
     <meta name="author" content="Quentin Buffard" />
     <meta name="robots" content="index, follow" />
     <link
@@ -33,10 +36,48 @@ const {
 </html>
 
 <style is:global>
+  /* Réticule de position */
+  #ret {
+    position: fixed;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    z-index: 50;
+    display: none;
+  }
+  #ret i {
+    position: absolute;
+    background: rgba(15, 92, 94, 0.35);
+  }
+  #ret .h {
+    left: -2000px;
+    width: 4000px;
+    height: 1px;
+    top: 0;
+  }
+  #ret .v {
+    top: -2000px;
+    height: 4000px;
+    width: 1px;
+    left: 0;
+  }
+  #ret b {
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    font:
+      500 10px "JetBrains Mono",
+      monospace;
+    color: #0f5c5e;
+    background: #f3f1e8;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  /* Styles globaux */
   :root {
-    --font-serif: 'Fraunces', Georgia, serif;
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
   }
   body {
     font-family: var(--font-sans);

@@ -1,16 +1,70 @@
 ---
+import '../styles/global.css';
+import Layout from "../layouts/Layout.astro";
+import ImagingConsole from "../components/ImagingConsole.astro";
+import SideModules from "../components/SideModules.astro";
+import SmileCvModal from "../components/SmileCvModal.astro";
+import { profile } from "../data/portfolio";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Quentin Buffard — Backend, FullStack & Imagerie Médicale">
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 space-y-6">
+    <!-- TOPBAR -->
+    <header class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-300/90 bg-white/95 px-5 py-3.5 shadow-sm">
+      <div class="flex items-center gap-3">
+        <span class="h-3 w-3 rounded-full bg-teal-700"></span>
+        <div>
+          <h1 class="font-editorial text-xl font-bold text-slate-900">{profile.name}</h1>
+          <p class="font-tech text-[11px] text-slate-500">{profile.education}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href={`mailto:${profile.email}`} class="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600">
+          Mail
+        </a>
+        <a href={profile.github} target="_blank" rel="noreferrer" class="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600">
+          GitHub
+        </a>
+        <a href={profile.linkedin} target="_blank" rel="noreferrer" class="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:border-teal-600">
+          LinkedIn
+        </a>
+        <button
+          type="button"
+          data-open-cv
+          class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-rose-500 transition cursor-pointer"
+        >
+          CV.pdf
+        </button>
+      </div>
+    </header>
+
+    <!-- ACCROCHE EDITORIALE -->
+    <section class="px-1">
+      <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+        Systèmes fiables, imagerie médicale &amp; terrain.
+      </h2>
+      <p class="mt-2 max-w-3xl text-sm sm:text-base text-slate-600">
+        Développeur Backend &amp; FullStack en Master à Corte. Explorez mon parcours via les onglets de la console ou découvrez mes activités hors écrans (Outdoor, Cookpad, japonais).
+      </p>
+    </section>
+
+    <!-- GRILLE PRINCIPALE : CONSOLE À ONGLETS + MODULES LATERAUX -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8">
+        <ImagingConsole />
+      </div>
+      <div class="lg:col-span-4">
+        <SideModules />
+      </div>
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-300/70 pt-4 text-xs text-slate-500">
+      <p>© {new Date().getFullYear()} {profile.name} · Corte / Valence</p>
+      <p class="font-tech">PSC-1 · Bénévolat EHPAD &amp; EDF VercorsMan · quentinbubu.ovh</p>
+    </footer>
+  </div>
+
+  <SmileCvModal />
+</Layout>

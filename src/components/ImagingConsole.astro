@@ -1,0 +1,401 @@
+---
+import {
+  modalities,
+  experiences,
+  stackGroups,
+  certifications,
+} from "../data/portfolio";
+---
+
+<section class="rounded-2xl border border-slate-300/90 bg-white/95 shadow-sm overflow-hidden">
+  <!-- Barre d'onglets console -->
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/90 px-4 py-3">
+    <div
+      class="flex flex-wrap gap-2"
+      role="tablist"
+      aria-label="Modes de la console"
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-console-tab="imaging"
+        class="console-tab rounded-lg bg-teal-700 px-3.5 py-1.5 font-tech text-xs font-bold text-white transition"
+      >
+        [01] IMAGERIE &amp; ROBOT
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-console-tab="projects"
+        class="console-tab rounded-lg bg-white px-3.5 py-1.5 font-tech text-xs font-bold text-slate-700 border border-slate-200 hover:border-teal-600 transition"
+      >
+        [02] PROJETS &amp; EXPÉRIENCES
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-console-tab="stack"
+        class="console-tab rounded-lg bg-white px-3.5 py-1.5 font-tech text-xs font-bold text-slate-700 border border-slate-200 hover:border-teal-600 transition"
+      >
+        [03] PARCOURS &amp; STACK
+      </button>
+    </div>
+
+    <span class="hidden sm:inline-flex items-center gap-2 font-tech text-[11px] font-bold text-teal-800">
+      <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+      SYS.READY // CORTE_M1
+    </span>
+  </div>
+
+  <!-- ONGLET 01 : IMAGERIE & ROBOTIQUE -->
+  <div data-console-panel="imaging" class="console-panel p-4 sm:p-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 rounded-xl bg-gradient-to-br from-[#0B191E] to-[#122C34] p-5 text-slate-100 border border-teal-900/60">
+      <!-- Viewport visuel scanner / mire -->
+      <div class="lg:col-span-5 flex flex-col justify-between rounded-xl border border-teal-500/30 bg-[#081317]/80 p-4">
+        <div class="flex items-center justify-between font-tech text-[11px] text-teal-300">
+          <span>SCAN VIEWPORT</span>
+          <span id="hud-modality-code">MODE: CT</span>
+        </div>
+
+        <!-- SVG Coupe axiale + bras robotique stylisé -->
+        <div class="my-4 flex items-center justify-center">
+          <svg
+            viewBox="0 0 240 200"
+            class="w-full max-w-[230px] h-auto"
+            aria-hidden="true"
+          >
+            <circle
+              cx="120"
+              cy="100"
+              r="82"
+              fill="none"
+              stroke="#2DD4BF"
+              stroke-opacity="0.3"
+              stroke-dasharray="5 4"
+            />
+            <circle
+              cx="120"
+              cy="100"
+              r="62"
+              fill="none"
+              stroke="#38BDF8"
+              stroke-opacity="0.45"
+            />
+            <ellipse
+              cx="120"
+              cy="100"
+              rx="44"
+              ry="54"
+              fill="#132F38"
+              stroke="#5EEAD4"
+              stroke-width="2"
+            />
+            <ellipse
+              cx="120"
+              cy="100"
+              rx="34"
+              ry="43"
+              fill="#1B4350"
+              stroke="#38BDF8"
+              stroke-width="1.2"
+            />
+            <path
+              d="M 104 88 Q 120 75 136 88 Q 142 108 120 120 Q 98 108 104 88 Z"
+              fill="#0B191E"
+              stroke="#99F6E4"
+              stroke-width="1.3"
+            />
+            <line
+              x1="25"
+              y1="100"
+              x2="215"
+              y2="100"
+              stroke="#2DD4BF"
+              stroke-width="0.9"
+              stroke-opacity="0.7"
+            />
+            <line
+              x1="120"
+              y1="12"
+              x2="120"
+              y2="188"
+              stroke="#2DD4BF"
+              stroke-width="0.9"
+              stroke-opacity="0.7"
+            />
+          </svg>
+        </div>
+
+        <div class="flex items-center justify-between font-tech text-[11px] text-sky-300">
+          <span>SLICE 084/128</span>
+          <span>PSC-1 · EHPAD</span>
+        </div>
+      </div>
+
+      <!-- Panneau éditorial interactif par modalité -->
+      <div class="lg:col-span-7 flex flex-col justify-between rounded-xl border border-teal-800/70 bg-[#0E2229]/90 p-5">
+        <div>
+          <p class="font-tech text-xs uppercase tracking-wider text-teal-300">
+            Centre d'intérêt majeur
+          </p>
+          <h2 class="font-editorial mt-1 text-2xl font-bold text-white">
+            Imagerie médicale &amp; Robotique
+          </h2>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Je nourris un fort intérêt pour l'
+            <strong>imagerie médicale (CT, PET, IRM, radiologie)</strong> ainsi
+            que pour la <strong>robotique</strong> : des domaines où la
+            fiabilité logicielle, le traitement de données et le matériel se
+            rejoignent au service de l'humain.
+          </p>
+
+          <!-- Sélecteur de modalités -->
+          <div
+            class="mt-4 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Choisir une modalité"
+          >
+            {modalities.map((m, idx) => (
+              <button
+                type="button"
+                data-modality={m.id}
+                data-title={m.title}
+                data-summary={m.summary}
+                data-focus={m.focus}
+                class:list={[
+                  "modality-btn rounded-md px-3 py-1.5 font-tech text-xs font-bold transition cursor-pointer",
+                  idx === 0
+                    ? "bg-teal-600 text-white"
+                    : "bg-slate-800/90 text-teal-200 border border-teal-700/60 hover:bg-teal-800/60",
+                ]}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+
+          <!-- Détail dynamique de la modalité choisie -->
+          <div class="mt-4 rounded-lg border border-slate-700/80 bg-slate-900/70 p-4">
+            <h3 id="modality-title" class="font-semibold text-teal-300 text-sm">
+              {modalities[0].title}
+            </h3>
+            <p id="modality-summary" class="mt-1 text-sm text-slate-200">
+              {modalities[0].summary}
+            </p>
+            <p id="modality-focus" class="mt-2 font-tech text-xs text-sky-300">
+              → {modalities[0].focus}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Backend · Pipelines · Embarqué</span>
+          <button
+            type="button"
+            data-jump-tab="projects"
+            class="font-tech font-bold text-teal-300 hover:text-white transition"
+          >
+            Voir mes réalisations techniques →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONGLET 02 : PROJETS & EXPÉRIENCES -->
+  <div data-console-panel="projects" class="console-panel hidden p-5 sm:p-6">
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h2 class="font-editorial text-2xl font-bold text-slate-900">
+          Expériences &amp; Projets techniques
+        </h2>
+        <p class="text-sm text-slate-600">
+          Cliquez sur une ligne pour déployer le contexte technique.
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      {experiences.map((exp) => (
+        <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-4 open:bg-white open:border-teal-600 transition">
+          <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-tech text-xs font-bold text-teal-700">
+                {exp.period} · {exp.category}
+              </span>
+              <h3 class="text-base font-bold text-slate-900">{exp.title}</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              {exp.stack.slice(0, 3).map((tech) => (
+                <span class="rounded bg-white px-2 py-0.5 font-tech text-[11px] text-slate-700 border border-slate-200">
+                  {tech}
+                </span>
+              ))}
+              <span class="ml-2 font-tech text-sm font-bold text-teal-700 group-open:rotate-45 transition-transform">
+                +
+              </span>
+            </div>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-slate-200 text-sm text-slate-700 space-y-2">
+            <p>{exp.summary}</p>
+            <p class="text-slate-600">{exp.details}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              {exp.stack.map((tech) => (
+                <span class="rounded-md bg-teal-50 px-2.5 py-0.5 font-tech text-xs font-medium text-teal-800 border border-teal-200">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <!-- ONGLET 03 : PARCOURS & STACK -->
+  <div
+    data-console-panel="stack"
+    class="console-panel hidden p-5 sm:p-6 space-y-5"
+  >
+    <h3 class="font-tech text-xs font-bold uppercase tracking-wider text-teal-800 mb-3">
+      Diplômes
+    </h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <span class="font-tech text-xs font-bold text-teal-700">
+          2026 – 2028
+        </span>
+        <h3 class="font-bold text-slate-900">
+          Master Informatique · Parcours FullStack
+        </h3>
+        <p class="text-sm text-slate-600 mt-1">
+          Université Pasquale Paoli - Corte
+        </p>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <span class="font-tech text-xs font-bold text-teal-700">
+          2022 – 2025
+        </span>
+        <h3 class="font-bold text-slate-900">
+          BUT Informatique · Conception d'applications
+        </h3>
+        <p class="text-sm text-slate-600 mt-1">
+          IUT de Valence (alternance &amp; stage chez IPM France)
+        </p>
+      </div>
+    </div>
+
+    <h3 class="font-tech text-xs font-bold uppercase tracking-wider text-teal-800 mb-3">
+      Certifications &amp; Attestations
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {certifications.map((cert) => (
+        <div class="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4">
+          <div>
+            <span class="font-tech text-[11px] font-bold text-teal-700">
+              {cert.category}
+            </span>
+            <h4 class="font-bold text-sm text-slate-900 mt-0.5">
+              {cert.title}
+            </h4>
+            <p class="text-xs text-slate-600 mt-0.5">{cert.issuer}</p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            {cert.badge && (
+              <span class="rounded-md bg-teal-50 px-2 py-0.5 font-tech text-[11px] font-bold text-teal-800 border border-teal-200">
+                {cert.badge}
+              </span>
+            )}
+            {cert.credentialUrl && (
+              <a
+                href={cert.credentialUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="font-tech text-[11px] font-bold text-sky-700 hover:underline"
+              >
+                Vérifier ↗
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+    <h3 class="font-tech text-xs font-bold uppercase tracking-wider text-teal-800 mb-3">
+      Quelques technologies
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {stackGroups.map((group) => (
+        <div class="rounded-xl border border-slate-200 bg-white p-4">
+          <h4 class="font-tech text-xs font-bold uppercase text-slate-500">
+            {group.title}
+          </h4>
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            {group.items.map((item) => (
+              <span class="rounded-md bg-slate-100 px-2.5 py-1 font-tech text-xs text-slate-800">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".console-tab");
+  const panels = document.querySelectorAll<HTMLElement>(".console-panel");
+
+  function activateTab(target: string) {
+    tabs.forEach((t) => {
+      const active = t.dataset.consoleTab === target;
+      t.setAttribute("aria-selected", String(active));
+      t.className = active
+        ? "console-tab rounded-lg bg-teal-700 px-3.5 py-1.5 font-tech text-xs font-bold text-white transition"
+        : "console-tab rounded-lg bg-white px-3.5 py-1.5 font-tech text-xs font-bold text-slate-700 border border-slate-200 hover:border-teal-600 transition";
+    });
+    panels.forEach((p) => {
+      p.classList.toggle("hidden", p.dataset.consolePanel !== target);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (tab.dataset.consoleTab) activateTab(tab.dataset.consoleTab);
+    });
+  });
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-jump-tab]")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.jumpTab) activateTab(btn.dataset.jumpTab);
+      });
+    });
+
+  // Switch modalités CT / PET / IRM / Radiologie / Robotique
+  const modBtns = document.querySelectorAll<HTMLButtonElement>(".modality-btn");
+  const hudCode = document.getElementById("hud-modality-code");
+  const modTitle = document.getElementById("modality-title");
+  const modSummary = document.getElementById("modality-summary");
+  const modFocus = document.getElementById("modality-focus");
+
+  modBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      modBtns.forEach((b) => {
+        b.className =
+          "modality-btn rounded-md px-3 py-1.5 font-tech text-xs font-bold transition bg-slate-800/90 text-teal-200 border border-teal-700/60 hover:bg-teal-800/60";
+      });
+      btn.className =
+        "modality-btn rounded-md px-3 py-1.5 font-tech text-xs font-bold transition bg-teal-600 text-white";
+
+      if (hudCode) hudCode.textContent = `MODE: ${btn.textContent?.trim()}`;
+      if (modTitle) modTitle.textContent = btn.dataset.title ?? "";
+      if (modSummary) modSummary.textContent = btn.dataset.summary ?? "";
+      if (modFocus) modFocus.textContent = `→ ${btn.dataset.focus ?? ""}`;
+    });
+  });
+</script>
