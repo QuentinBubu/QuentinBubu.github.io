@@ -16,6 +16,7 @@ export const certifications= [
     date: "2022",
     category: "Secourisme & Terrain",
     badge: "Secourisme",
+    credentialUrl: ""
   },
   {
     title: "Certification CLES B1 - Anglais",
@@ -23,6 +24,7 @@ export const certifications= [
     date: "2024",
     category: "Langues",
     badge: "Niveau B1",
+    credentialUrl: ""
   },
   {
     title: "Certification Pix",
@@ -30,6 +32,7 @@ export const certifications= [
     date: "2021",
     category: "Tech & Cloud",
     badge: "Validé",
+    credentialUrl: ""
   },
   {
     title: "Les enjeux du numérique et de la cybersécurité",
@@ -37,6 +40,7 @@ export const certifications= [
     date: "2026",
     category: "Tech & Cloud",
     badge: "Validé",
+    credentialUrl: ""
   }
 ];
 
